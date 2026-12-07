@@ -5,104 +5,266 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Não me Ligue — bloqueio de chamadas desconhecidas</title>
   <link rel="icon" href="icon.png">
-  <meta name="description" content="Não me Ligue é um app Android que silencia automaticamente chamadas de números que não estão na sua agenda.">
+  <meta name="description" content="Não me Ligue é um app Android que silencia automaticamente chamadas de números que não estão na sua agenda: telemarketing, golpes e ligações indesejadas.">
+  <meta property="og:title" content="Não me Ligue — chega de ligação chata">
+  <meta property="og:description" content="Bloqueie telemarketing e desconhecidos. Só seus contatos tocam.">
+  <meta property="og:image" content="https://wesleybartolomeu.github.io/nao-me-ligue-privacy/img/compartilhar.png">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F6F8FB;
-      --card: #FFFFFF;
-      --text: #111827;
-      --muted: #4B5563;
-      --accent: #1A73E8;
-      --border: #E5E7EB;
-      --button-bg: #111827;
-      --button-text: #FFFFFF;
+      --bg: #0C0C0F;
+      --bg-2: #131318;
+      --card: #17171D;
+      --line: #2A2A31;
+      --text: #FFFFFF;
+      --muted: #A1A1AA;
+      --red: #E5252B;
+      --red-dark: #B91C1C;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0F172A;
-        --card: #1E293B;
-        --text: #F1F5F9;
-        --muted: #CBD5E1;
-        --accent: #60A5FA;
-        --border: #334155;
-        --button-bg: #F1F5F9;
-        --button-text: #0F172A;
-      }
-    }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      line-height: 1.6;
+      font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
     }
-    main { max-width: 640px; margin: 0 auto; padding: 48px 16px 32px; }
-    header { text-align: center; }
-    .logo { display: block; width: 96px; height: 96px; margin: 0 auto 12px; }
-    h1 { font-size: 28px; margin: 0; }
-    h1 span { color: var(--accent); }
-    .tagline { font-size: 22px; font-weight: 700; margin: 24px 0 8px; }
-    .intro { color: var(--muted); margin: 0 0 28px; font-size: 17px; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- Topo ---------- */
+    /* O celular "transborda" do topo para a seção de baixo; só a decoração (brilho e faixas) é recortada. */
+    .hero { position: relative; z-index: 3; padding: 28px 0 0; }
+    .deco {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+      -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    }
+    .glow {
+      position: absolute; width: 900px; height: 900px; right: -260px; top: -200px; pointer-events: none;
+      background: radial-gradient(circle, rgba(229,37,43,.32) 0%, rgba(229,37,43,.08) 40%, transparent 68%);
+    }
+    .slash {
+      position: absolute; width: 1800px; height: 110px; background: var(--red); right: -700px; top: 560px;
+      transform: rotate(-38deg); opacity: .9; pointer-events: none;
+    }
+    .slash.thin { height: 12px; top: 740px; opacity: .5; }
+    nav { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; }
+    .brand img { width: 40px; height: 40px; }
+    .brand b { color: var(--red); font-weight: 900; }
+    nav .links { display: flex; gap: 22px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    nav .links a { text-decoration: none; }
+    nav .links a:hover { color: var(--text); }
+
+    .hero-grid {
+      position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr;
+      align-items: center; gap: 40px; padding: 56px 0 0;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .4px;
+      color: #FCA5A5; background: rgba(229,37,43,.12); border: 1px solid rgba(229,37,43,.35);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    h1 {
+      margin-top: 22px; font-weight: 900; font-size: clamp(44px, 6.4vw, 78px); line-height: .98; letter-spacing: -2.5px;
+    }
+    h1 em { font-style: italic; color: var(--red); }
+    .lead { margin-top: 22px; font-size: clamp(17px, 2vw, 21px); font-weight: 600; color: var(--muted); max-width: 520px; }
+    .cta-row { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
     .cta {
-      display: inline-block; background: var(--button-bg); color: var(--button-text);
-      text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 14px;
+      display: inline-flex; align-items: center; gap: 12px; background: var(--red); color: #fff; text-decoration: none;
+      font-weight: 800; font-size: 17px; padding: 16px 26px; border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(229,37,43,.35); transition: transform .15s ease, background .15s ease;
     }
-    section { margin-top: 40px; }
-    h2 { font-size: 19px; margin: 0 0 12px; }
-    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-    li {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 16px;
+    .cta:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .cta svg { width: 22px; height: 22px; }
+    .cta-note { font-size: 14px; color: var(--muted); font-weight: 600; }
+
+    .phone-col { display: flex; justify-content: center; }
+    .phone {
+      width: 320px; height: 660px; background: #050506; border-radius: 48px; padding: 11px; margin-bottom: -150px;
+      box-shadow: 0 0 0 2px var(--line), 0 40px 80px rgba(0,0,0,.7), 0 0 70px rgba(229,37,43,.3);
     }
-    li strong { display: block; }
-    li span { color: var(--muted); font-size: 15px; }
-    p { margin: 0 0 12px; }
-    footer {
-      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 14px; text-align: center;
+    .screen { width: 100%; height: 100%; border-radius: 38px; overflow: hidden; position: relative; background: #F6F7F9; }
+    .island { position: absolute; z-index: 3; top: 9px; left: 50%; transform: translateX(-50%); width: 76px; height: 20px; background: #050506; border-radius: 11px; }
+    .statusbar { position: relative; z-index: 2; height: 30px; background: #fff; display: flex; align-items: center; padding: 0 24px; font-weight: 800; font-size: 12px; color: #111; }
+    .screen img { display: block; width: 100%; position: relative; z-index: 1; margin-top: -17px; }
+
+    /* ---------- Seções ---------- */
+    section { position: relative; z-index: 2; padding: 88px 0; }
+    .first { padding-top: 190px; background: linear-gradient(180deg, transparent 0, var(--bg-2) 160px); }
+    h2 { font-weight: 900; font-size: clamp(30px, 4vw, 44px); line-height: 1.05; letter-spacing: -1px; }
+    h2 em { font-style: italic; color: var(--red); }
+    .section-lead { margin-top: 14px; color: var(--muted); font-size: 17px; font-weight: 500; max-width: 620px; }
+
+    .cards { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .card .ico {
+      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 16px;
+      background: rgba(229,37,43,.12); color: var(--red);
     }
-    footer a, section a { color: var(--accent); }
+    .card .ico.ok { background: rgba(34,197,94,.12); color: #22C55E; }
+    .card .ico svg { width: 24px; height: 24px; }
+    .card h3 { font-size: 18px; font-weight: 800; }
+    .card p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+
+    .gallery {
+      margin-top: 36px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding-bottom: 14px; scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+    }
+    .gallery img {
+      flex: 0 0 auto; width: 230px; height: auto; aspect-ratio: 9 / 16; border-radius: 18px; scroll-snap-align: start;
+      border: 1px solid var(--line); background: var(--card);
+    }
+
+    .privacy { background: var(--bg-2); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+    .split .card p + p { margin-top: 10px; }
+    .card a { color: #FCA5A5; font-weight: 700; }
+
+    .final { text-align: center; }
+    .final h2 { font-size: clamp(32px, 5vw, 54px); }
+    .final .cta-row { justify-content: center; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+    footer a { color: var(--text); }
+
+    /* ---------- Celular ---------- */
+    @media (max-width: 860px) {
+      nav .links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; padding-top: 40px; text-align: center; }
+      .lead { margin-left: auto; margin-right: auto; }
+      .cta-row { justify-content: center; }
+      .phone { width: 270px; height: 556px; border-radius: 42px; margin-bottom: -230px; }
+      .screen { border-radius: 33px; }
+      .slash { top: 760px; }
+      .slash.thin { top: 900px; }
+      .first { padding-top: 270px; }
+      .cards, .split { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .gallery img { width: 200px; }
+    }
   </style>
 </head>
 <body>
+
+<header class="hero">
+  <div class="deco"><div class="glow"></div><div class="slash"></div><div class="slash thin"></div></div>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><img src="icon.png" alt="" width="40" height="40"><span>Não me <b>Ligue</b></span></a>
+      <div class="links">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#telas">Telas</a>
+        <a href="#privacidade">Privacidade</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">App para Android · 14 dias de teste grátis</span>
+        <h1>Chega de<br><em>ligação chata.</em></h1>
+        <p class="lead">Bloqueie telemarketing, golpes e números desconhecidos. Só quem está na sua agenda consegue te ligar.</p>
+        <div class="cta-row">
+          <a class="cta" href="https://play.google.com/store/apps/details?id=com.naomeligue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Baixar na Google Play
+          </a>
+          <span class="cta-note">Ative em 1 toque</span>
+        </div>
+      </div>
+      <div class="phone-col">
+        <div class="phone"><div class="screen"><div class="island"></div><div class="statusbar">9:41</div><img src="img/app-inicio.png" alt="Tela inicial do app Não me Ligue com a proteção ativada"></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
 <main>
-  <header>
-    <img class="logo" src="icon.png" alt="Ícone do Não me Ligue" width="96" height="96">
-    <h1>Não me <span>Ligue</span></h1>
-    <p class="tagline">Sua paz vale muito.</p>
-    <p class="intro">
-      Aplicativo para Android que silencia automaticamente as chamadas de números que
-      não estão salvos na sua agenda — telemarketing, golpes e ligações indesejadas.
-    </p>
-    <a class="cta" href="https://play.google.com/store/apps/details?id=com.naomeligue">Baixar na Google Play</a>
-  </header>
-
-  <section>
-    <h2>Como funciona</h2>
-    <ul>
-      <li><strong>Seus contatos tocam normalmente</strong><span>Quem está salvo na sua agenda, serviços de emergência e números curtos sempre podem te ligar.</span></li>
-      <li><strong>Desconhecidos são silenciados</strong><span>Chamadas de números fora da agenda não tocam e ficam registradas no histórico do app.</span></li>
-      <li><strong>Privacidade: tudo no seu celular</strong><span>A verificação das chamadas é feita no próprio aparelho. Seus contatos e suas ligações não são enviados para servidores.</span></li>
-    </ul>
+  <section class="first" id="como-funciona">
+    <div class="wrap">
+      <h2>Como <em>funciona</em></h2>
+      <p class="section-lead">Ligou o botão, acabou: o app confere cada chamada no instante em que ela chega.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="ico ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h3>Seus contatos tocam normalmente</h3>
+          <p>Quem está salvo na sua agenda, serviços de emergência e números curtos sempre podem te ligar.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg></div>
+          <h3>Desconhecidos são silenciados</h3>
+          <p>Chamadas de números fora da agenda não tocam e ficam registradas no histórico do app.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3>Tudo no seu celular</h3>
+          <p>A verificação das chamadas é feita no próprio aparelho. Seus contatos e suas ligações não são enviados para servidores.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>Login com Google</h2>
-    <p>
-      O app usa o login com Google apenas para identificar sua conta e manter sua assinatura
-      Premium ao trocar de celular. Usamos somente seu nome e e-mail.
-    </p>
+  <section id="telas">
+    <div class="wrap">
+      <h2>Veja o app <em>por dentro</em></h2>
+      <p class="section-lead">Histórico das chamadas bloqueadas, quem mais insiste em ligar e a Central de Proteção.</p>
+      <div class="gallery">
+        <img src="img/tela-2.png" alt="Desconhecido? Bloqueado." loading="lazy" width="540" height="960">
+        <img src="img/tela-3.png" alt="Quem você conhece sempre passa." loading="lazy" width="540" height="960">
+        <img src="img/tela-4.png" alt="Saiba quem mais insiste." loading="lazy" width="540" height="960">
+        <img src="img/tela-5.png" alt="Ative em 1 toque." loading="lazy" width="540" height="960">
+        <img src="img/tela-6.png" alt="Seus dados são só seus." loading="lazy" width="540" height="960">
+        <img src="img/tela-7.png" alt="Experimente sem compromisso." loading="lazy" width="540" height="960">
+      </div>
+    </div>
   </section>
 
-  <footer>
-    <p>
-      <a href="https://wesleybartolomeu.github.io/nao-me-ligue-privacy/">Política de Privacidade</a>
-      &nbsp;·&nbsp;
-      Suporte: <a href="mailto:naomeliguesuporte@gmail.com">naomeliguesuporte@gmail.com</a>
-    </p>
-    <p>Não me Ligue — desenvolvido por Wesley B Santos</p>
-  </footer>
+  <section class="privacy" id="privacidade">
+    <div class="wrap">
+      <h2>Privacidade <em>em primeiro lugar</em></h2>
+      <div class="split">
+        <div class="card">
+          <h3>Login com Google</h3>
+          <p>O app usa o login com Google apenas para identificar sua conta e manter sua assinatura Premium ao trocar de celular. Usamos somente seu nome e e-mail.</p>
+        </div>
+        <div class="card">
+          <h3>Seus dados</h3>
+          <p>Sua agenda e suas ligações ficam no seu celular. Detalhes sobre os dados usados, como excluir sua conta e seus direitos estão na <a href="https://wesleybartolomeu.github.io/nao-me-ligue-privacy/">Política de Privacidade</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Sua paz <em>vale muito.</em></h2>
+      <p class="section-lead" style="margin-left:auto;margin-right:auto">Teste grátis por 14 dias. Nenhuma cobrança sem você escolher assinar.</p>
+      <div class="cta-row">
+        <a class="cta" href="https://play.google.com/store/apps/details?id=com.naomeligue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Baixar na Google Play
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>Não me Ligue — desenvolvido por Wesley B Santos</span>
+    <span>
+      <a href="https://wesleybartolomeu.github.io/nao-me-ligue-privacy/">Política de Privacidade</a>
+      &nbsp;·&nbsp; Suporte: <a href="mailto:naomeliguesuporte@gmail.com">naomeliguesuporte@gmail.com</a>
+    </span>
+  </div>
+</footer>
+
 </body>
 </html>
